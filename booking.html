@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking & Registration - Dakshina Kannada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS to work alongside Tailwind */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto flex items-center justify-between p-4 md:p-6">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="https://placehold.co/40x40/000000/FFFFFF?text=DK" alt="Logo" class="rounded-full">
+                <span class="text-xl md:text-2xl font-bold text-gray-800">Dakshina Kannada</span>
+            </a>
+            <ul class="flex space-x-4 md:space-x-8 text-gray-600 font-semibold">
+                <li><a href="destinations.html" class="hover:text-blue-600 transition-colors duration-300">Destinations</a></li>
+                <li><a href="hotels.html" class="hover:text-blue-600 transition-colors duration-300">Hotels</a></li>
+                <li><a href="events.html" class="hover:text-blue-600 transition-colors duration-300">Events</a></li>
+                <li><a href="booking.html" class="text-blue-600 transition-colors duration-300">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-8">Booking & Registration</h1>
+        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+            Complete the form below to book your hotel stay or register for an event.
+        </p>
+
+        <div class="bg-white rounded-lg shadow-xl overflow-hidden p-8 md:p-12 max-w-2xl mx-auto">
+            <!-- Summary Section -->
+            <div id="summary-card" class="bg-gray-50 rounded-lg p-6 mb-8 hidden">
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Your Selection</h2>
+                <div id="summary-details" class="text-gray-600">
+                    <!-- Dynamic summary will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Booking/Registration Form -->
+            <form id="booking-form" class="space-y-6">
+                <!-- User details -->
+                <div>
+                    <label for="customer_name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                    <input type="text" id="customer_name" name="customer_name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2">
+                </div>
+                <div>
+                    <label for="customer_email" class="block text-sm font-medium text-gray-700">Email Address</label>
+                    <input type="email" id="customer_email" name="customer_email" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2">
+                </div>
+                <div>
+                    <label for="customer_phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                    <input type="tel" id="customer_phone" name="customer_phone" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2">
+                </div>
+
+                <!-- Hotel-specific fields -->
+                <div id="hotel-fields" class="space-y-6 hidden">
+                    <div>
+                        <label for="booking_date" class="block text-sm font-medium text-gray-700">Booking Date</label>
+                        <input type="date" id="booking_date" name="booking_date" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2">
+                    </div>
+                </div>
+
+                <!-- Hidden inputs for form data -->
+                <input type="hidden" id="booking_type" name="booking_type">
+                <input type="hidden" id="reference_id" name="reference_id">
+                <input type="hidden" id="event_id" name="event_id">
+
+                <!-- Submit Button -->
+                <div>
+                    <button type="submit" id="submit-button" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300">
+                        Submit
+                    </button>
+                    <div id="loading-message" class="text-center text-blue-500 mt-4 hidden">
+                        Processing your request...
+                    </div>
+                    <div id="success-message" class="text-center text-green-600 mt-4 hidden">
+                        Your request has been submitted successfully!
+                    </div>
+                    <div id="error-message" class="text-center text-red-600 mt-4 hidden">
+                        There was an error. Please try again.
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 md:p-12 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Dakshina Kannada Tourism. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookingForm = document.getElementById('booking-form');
+            const summaryCard = document.getElementById('summary-card');
+            const summaryDetails = document.getElementById('summary-details');
+            const hotelFields = document.getElementById('hotel-fields');
+            const bookingTypeInput = document.getElementById('booking_type');
+            const referenceIdInput = document.getElementById('reference_id');
+            const eventIdInput = document.getElementById('event_id');
+            const submitButton = document.getElementById('submit-button');
+            const loadingMessage = document.getElementById('loading-message');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+
+            // Function to get URL parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookingType = urlParams.get('type');
+            const id = urlParams.get('id');
+
+            if (bookingType && id) {
+                // Show summary card and populate hidden fields
+                summaryCard.classList.remove('hidden');
+                bookingTypeInput.value = bookingType;
+                
+                if (bookingType === 'hotel') {
+                    // Show hotel-specific fields and fetch hotel details
+                    hotelFields.classList.remove('hidden');
+                    referenceIdInput.value = id;
+                    fetchHotelDetails(id);
+                } else if (bookingType === 'event') {
+                    // Set event-specific hidden field and fetch event details
+                    eventIdInput.value = id;
+                    fetchEventDetails(id);
+                }
+            } else {
+                // If no URL parameters, show a generic message
+                summaryDetails.innerHTML = '<p>Please select a hotel or event from the respective pages to book or register.</p>';
+                summaryCard.classList.remove('hidden');
+                bookingForm.classList.add('hidden');
+            }
+
+            // Function to fetch hotel details
+            async function fetchHotelDetails(id) {
+                try {
+                    const response = await fetch(`http://localhost:3000/hotels`);
+                    if (!response.ok) throw new Error('Failed to fetch hotels');
+                    const hotels = await response.json();
+                    const hotel = hotels.find(h => h.id == id);
+                    if (hotel) {
+                        summaryDetails.innerHTML = `
+                            <p class="text-lg font-semibold">${hotel.name}</p>
+                            <p>${hotel.location}</p>
+                            <p>Price: ₹${hotel.price_per_night} per night</p>
+                            <p>Rating: ${hotel.rating} ⭐</p>
+                        `;
+                    }
+                } catch (error) {
+                    console.error('Error fetching hotel details:', error);
+                    summaryDetails.innerHTML = `<p class="text-red-500">Could not fetch hotel details. Please try again.</p>`;
+                }
+            }
+
+            // Function to fetch event details
+            async function fetchEventDetails(id) {
+                try {
+                    const response = await fetch(`http://localhost:3000/events`);
+                    if (!response.ok) throw new Error('Failed to fetch events');
+                    const events = await response.json();
+                    const event = events.find(e => e.id == id);
+                    if (event) {
+                        summaryDetails.innerHTML = `
+                            <p class="text-lg font-semibold">${event.name}</p>
+                            <p>${event.location}</p>
+                            <p>Date: ${event.date}</p>
+                        `;
+                    }
+                } catch (error) {
+                    console.error('Error fetching event details:', error);
+                    summaryDetails.innerHTML = `<p class="text-red-500">Could not fetch event details. Please try again.</p>`;
+                }
+            }
+
+            // Handle form submission
+            bookingForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                submitButton.disabled = true;
+                loadingMessage.classList.remove('hidden');
+                successMessage.classList.add('hidden');
+                errorMessage.classList.add('hidden');
+
+                const formData = new FormData(bookingForm);
+                const data = Object.fromEntries(formData.entries());
+
+                let apiUrl = '';
+                if (data.booking_type === 'hotel') {
+                    apiUrl = 'http://localhost:3000/bookings';
+                } else if (data.booking_type === 'event') {
+                    apiUrl = 'http://localhost:3000/event-registrations';
+                    delete data.booking_date; // Events don't have a booking date
+                    data.event_id = parseInt(data.event_id, 10);
+                    // The document specifies event_id, but the event-registrations table
+                    // uses event_id as the column name, so we use a different hidden
+                    // input to map it correctly.
+                }
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(data),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('Submission failed');
+                    }
+
+                    window.location.href = 'redirect.html';
+                    bookingForm.reset(); // Clear the form on success
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    errorMessage.classList.remove('hidden');
+                } finally {
+                    submitButton.disabled = false;
+                    loadingMessage.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

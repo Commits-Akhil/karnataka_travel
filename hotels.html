@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotels & Stays - Dakshina Kannada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom CSS to work alongside Tailwind */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto flex items-center justify-between p-4 md:p-6">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="https://placehold.co/40x40/000000/FFFFFF?text=DK" alt="Logo" class="rounded-full">
+                <span class="text-xl md:text-2xl font-bold text-gray-800">Dakshina Kannada</span>
+            </a>
+            <ul class="flex space-x-4 md:space-x-8 text-gray-600 font-semibold">
+                <li><a href="destinations.html" class="hover:text-blue-600 transition-colors duration-300">Destinations</a></li>
+                <li><a href="hotels.html" class="text-blue-600 transition-colors duration-300">Hotels</a></li>
+                <li><a href="events.html" class="hover:text-blue-600 transition-colors duration-300">Events</a></li>
+                <li><a href="booking.html" class="hover:text-blue-600 transition-colors duration-300">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-8">Hotels & Stays</h1>
+        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+            Find the perfect place to stay, from luxurious resorts to cozy inns, and book your stay easily.
+        </p>
+
+        <!-- Hotels Grid -->
+        <div id="hotels-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Hotel cards will be dynamically inserted here by JavaScript -->
+            <div id="loading-indicator" class="col-span-full text-center text-gray-500 text-lg">
+                Loading hotels...
+            </div>
+            <div id="error-message" class="col-span-full text-center text-red-500 text-lg hidden">
+                Failed to load hotels. Please try again later.
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 md:p-12 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Dakshina Kannada Tourism. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hotelsGrid = document.getElementById('hotels-grid');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const errorMessage = document.getElementById('error-message');
+
+            const fetchHotels = async () => {
+                try {
+                    const response = await fetch('http://localhost:3000/hotels');
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    const hotels = await response.json();
+                    renderHotels(hotels);
+                } catch (error) {
+                    console.error('Error fetching hotels:', error);
+                    loadingIndicator.classList.add('hidden');
+                    errorMessage.classList.remove('hidden');
+                }
+            };
+
+            const renderHotels = (hotelsToRender) => {
+                hotelsGrid.innerHTML = '';
+                loadingIndicator.classList.add('hidden');
+
+                if (hotelsToRender.length === 0) {
+                    hotelsGrid.innerHTML = '<p class="col-span-full text-center text-gray-500 text-lg">No hotels found.</p>';
+                    return;
+                }
+
+                hotelsToRender.forEach(hotel => {
+                    const cardHtml = `
+                        <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                            <img src="${hotel.image_url}" alt="${hotel.name}" onerror="this.onerror=null; this.src='https://placehold.co/800x600/CCCCCC/333333?text=Image+Not+Found';" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <h3 class="text-xl font-bold text-gray-800 mb-2">${hotel.name}</h3>
+                                <p class="text-gray-600 text-sm mb-2">${hotel.location}</p>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="text-lg font-bold text-blue-600">₹${hotel.price_per_night}</span>
+                                    <span class="bg-yellow-400 text-yellow-900 text-xs font-semibold px-2.5 py-0.5 rounded-full">${hotel.rating} ⭐</span>
+                                </div>
+                                <a href="booking.html?type=hotel&id=${hotel.id}" class="block text-center bg-blue-600 text-white font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 hover:bg-blue-700">
+                                    Book Now
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    hotelsGrid.insertAdjacentHTML('beforeend', cardHtml);
+                });
+            };
+            
+            fetchHotels();
+        });
+    </script>
+
+</body>
+</html>

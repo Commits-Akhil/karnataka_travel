@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Festivals - Dakshina Kannada</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/tailwindcss-jit-cdn"></script>
+    <style>
+        /* Custom CSS to work alongside Tailwind */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f4f8; /* Light blue-gray background */
+        }
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto flex items-center justify-between p-4 md:p-6">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="https://placehold.co/40x40/000000/FFFFFF?text=DK" alt="Logo" class="rounded-full">
+                <span class="text-xl md:text-2xl font-bold text-gray-800">Dakshina Kannada</span>
+            </a>
+            <ul class="flex space-x-4 md:space-x-8 text-gray-600 font-semibold">
+                <li><a href="destinations.html" class="hover:text-blue-600 transition-colors duration-300">Destinations</a></li>
+                <li><a href="hotels.html" class="hover:text-blue-600 transition-colors duration-300">Hotels</a></li>
+                <li><a href="events.html" class="text-blue-600 transition-colors duration-300">Events</a></li>
+                <li><a href="booking.html" class="hover:text-blue-600 transition-colors duration-300">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container mx-auto py-12 px-4">
+        <h1 class="text-4xl md:text-5xl font-bold text-center text-gray-800 mb-8">Events & Festivals</h1>
+        <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+            Discover the rich cultural heritage and vibrant festivals of the region.
+        </p>
+
+        <!-- Events Grid -->
+        <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Event cards will be dynamically inserted here by JavaScript -->
+            <div id="loading-indicator" class="col-span-full text-center text-gray-500 text-lg">
+                Loading events...
+            </div>
+            <div id="error-message" class="col-span-full text-center text-red-500 text-lg hidden">
+                Failed to load events. Please try again later.
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 md:p-12 mt-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Dakshina Kannada Tourism. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const eventsGrid = document.getElementById('events-grid');
+            const loadingIndicator = document.getElementById('loading-indicator');
+            const errorMessage = document.getElementById('error-message');
+
+            const fetchEvents = async () => {
+                try {
+                    const response = await fetch('http://localhost:3000/events');
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    const events = await response.json();
+                    renderEvents(events);
+                } catch (error) {
+                    console.error('Error fetching events:', error);
+                    loadingIndicator.classList.add('hidden');
+                    errorMessage.classList.remove('hidden');
+                }
+            };
+
+            const renderEvents = (eventsToRender) => {
+                eventsGrid.innerHTML = '';
+                loadingIndicator.classList.add('hidden');
+
+                if (eventsToRender.length === 0) {
+                    eventsGrid.innerHTML = '<p class="col-span-full text-center text-gray-500 text-lg">No upcoming events found.</p>';
+                    return;
+                }
+
+                eventsToRender.forEach(event => {
+                    const cardHtml = `
+                        <div class="bg-white rounded-lg shadow-xl overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                            <img src="${event.image_url}" alt="${event.name}" onerror="this.onerror=null; this.src='https://placehold.co/800x600/CCCCCC/333333?text=Image+Not+Found';" class="w-full h-48 object-cover">
+                            <div class="p-6">
+                                <div class="flex items-center justify-between mb-2">
+                                    <h3 class="text-xl font-bold text-gray-800">${event.name}</h3>
+                                    <span class="bg-green-100 text-green-800 text-sm font-semibold px-2.5 py-0.5 rounded-full">${event.date}</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-4">${event.description}</p>
+                                <a href="booking.html?type=event&id=${event.id}" class="block text-center bg-blue-600 text-white font-semibold py-2 px-4 rounded-full shadow-lg transition-all duration-300 hover:bg-blue-700">
+                                    Register
+                                </a>
+                            </div>
+                        </div>
+                    `;
+                    eventsGrid.insertAdjacentHTML('beforeend', cardHtml);
+                });
+            };
+            
+            fetchEvents();
+        });
+    </script>
+
+</body>
+</html>

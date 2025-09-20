@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dakshina Kannada - Your Digital Travel Buddy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-100">
+
+    <!-- Header and Navigation -->
+    <header class="bg-white shadow-md">
+        <nav class="container mx-auto flex items-center justify-between p-4 md:p-6">
+            <a href="index.html" class="flex items-center space-x-2">
+                <img src="https://placehold.co/40x40/000000/FFFFFF?text=DK" alt="Logo" class="rounded-full">
+                <span class="text-xl md:text-2xl font-bold text-gray-800">Dakshina Kannada</span>
+            </a>
+            <ul class="flex space-x-4 md:space-x-8 text-gray-600 font-semibold">
+                <li><a href="destinations.html" class="hover:text-blue-600 transition-colors duration-300">Destinations</a></li>
+                <li><a href="hotels.html" class="hover:text-blue-600 transition-colors duration-300">Hotels</a></li>
+                <li><a href="events.html" class="hover:text-blue-600 transition-colors duration-300">Events</a></li>
+                <li><a href="booking.html" class="hover:text-blue-600 transition-colors duration-300">Booking</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Banner Section -->
+        <section class="relative h-96 md:h-screen bg-cover bg-center flex items-center justify-center text-white" style="background-image: url('tigerdance.jpg');">
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+            <div class="z-10 text-center p-4">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 animate-fadeInUp">Dakshina Kannada - Nature, Culture, and Adventure</h1>
+                <p class="text-lg md:text-xl font-light">Explore breathtaking beaches, lush Western Ghats, and rich cultural heritage.</p>
+            </div>
+        </section>
+
+        <!-- Top Attractions Section -->
+        <section class="container mx-auto py-12 md:py-24 px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-gray-800 mb-12">Top Attractions</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Attraction Card 1 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                    <img src="panam.jpg" alt="Attraction 1" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Panambur Beach</h3>
+                        <p class="text-gray-600 text-sm">A popular beach in Mangaluru known for its clean sands, water sports, and a picturesque sunset view.</p>
+                    </div>
+                </div>
+
+                <!-- Attraction Card 2 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                    <img src="kateel.jpg" alt="Attraction 2" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Kateel Durga Parameshwari Temple</h3>
+                        <p class="text-gray-600 text-sm">A famous temple located on an islet in the middle of the Nandini River, a true spiritual landmark.</p>
+                    </div>
+                </div>
+
+                <!-- Attraction Card 3 -->
+                <div class="bg-white rounded-lg shadow-lg overflow-hidden transform transition-transform duration-300 hover:scale-105">
+                    <img src="ja.jpg" alt="Attraction 3" class="w-full h-48 object-cover">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">Jamalabad Fort Trek</h3>
+                        <p class="text-gray-600 text-sm">A historic hill fortress offering a moderate trek with rewarding panoramic views from the summit.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white p-6 md:p-12">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 Dakshina Kannada Tourism. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Tailwind CSS script for JIT compilation -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    animation: {
+                        fadeInUp: 'fadeInUp 1s ease-out',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: 0, transform: 'translateY(20px)' },
+                            '100%': { opacity: 1, transform: 'translateY(0)' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+</body>
+</html>
