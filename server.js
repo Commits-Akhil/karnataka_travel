@@ -1,33 +1,26 @@
-// server.js
-// A backend server for the "Discover Dakshina Kannada" tourism portal.
-// This server is built with Node.js and the Express.js framework.
-// It connects to a Supabase database to handle all API requests.
 
-// 1. Import necessary libraries
 const express = require('express');
-const cors = require('cors'); // Used to allow cross-origin requests from your frontend.
+const cors = require('cors');
+const path = require('path');
 const { createClient } = require('@supabase/supabase-js');
 
-// 2. Initialize the Express application
 const app = express();
 const port = process.env.PORT || 3000;
 
-// 3. Configure Supabase client
-// IMPORTANT: Replace these with your actual Supabase project URL and API key.
-// You can find these in your Supabase dashboard under "Project Settings" -> "API".
+// Supabase configuration
 const supabaseUrl = 'https://mshkycsssykmakotzdaa.supabase.co';
-const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1zaGt5Y3Nzc3lrbWFrb3R6ZGFhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTUwNzQ3NTMsImV4cCI6MjA3MDY1MDc1M30.mkww8sFt3wgEqJ8PYayvbaem6YOUPlXS6SDtCZ7ODKo';
+const supabaseKey = 'YOUR_SUPABASE_ANON_KEY';
+
 const supabase = createClient(supabaseUrl, supabaseKey);
 
-// 4. Configure middleware
-// Use the cors middleware to allow requests from your frontend.
+// Middleware
 app.use(cors());
-// Use express.json() to parse incoming JSON request bodies.
 app.use(express.json());
 
-// 5. Define API Endpoints
+// Automatically serve frontend HTML, CSS, JS, images
+app.use(express.static(__dirname));
 
-// GET /destinations: Fetches all destination data from the 'destinations' table.
+// API: Destinations
 app.get('/destinations', async (req, res) => {
     try {
         const { data, error } = await supabase
@@ -35,18 +28,17 @@ app.get('/destinations', async (req, res) => {
             .select('*');
 
         if (error) {
-            console.error('Supabase error fetching destinations:', error);
+            console.error(error);
             return res.status(500).json({ error: 'Failed to fetch destinations' });
         }
 
         res.status(200).json(data);
     } catch (err) {
-        console.error('Server error fetching destinations:', err);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
 
-// GET /hotels: Fetches all hotel data from the 'hotels' table.
+// API: Hotels
 app.get('/hotels', async (req, res) => {
     try {
         const { data, error } = await supabase
@@ -54,76 +46,76 @@ app.get('/hotels', async (req, res) => {
             .select('*');
 
         if (error) {
-            console.error('Supabase error fetching hotels:', error);
+            console.error(error);
             return res.status(500).json({ error: 'Failed to fetch hotels' });
         }
 
         res.status(200).json(data);
     } catch (err) {
-        console.error('Server error fetching hotels:', err);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
 
-// GET /events: Fetches all *upcoming* event data from the 'events' table.
-// The document specifies "upcoming events," so we filter by date.
+// API: Upcoming events
 app.get('/events', async (req, res) => {
     try {
-        const today = new Date().toISOString().split('T')[0]; // Format as YYYY-MM-DD for comparison
+        const today = new Date().toISOString().split('T')[0];
 
         const { data, error } = await supabase
             .from('events')
             .select('*')
-            .gte('date', today); // gte stands for "greater than or equal to" today's date
+            .gte('date', today);
 
         if (error) {
-            console.error('Supabase error fetching events:', error);
+            console.error(error);
             return res.status(500).json({ error: 'Failed to fetch events' });
         }
 
         res.status(200).json(data);
     } catch (err) {
-        console.error('Server error fetching events:', err);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
 
-// POST /bookings: Inserts new hotel booking information into the 'bookings' table.
-// Correct app.post endpoint for bookings
+// API: Hotel bookings
 app.post('/bookings', async (req, res) => {
-    // Destructure all required fields from the request body
-    const { customer_name, customer_email, customer_phone, booking_type, reference_id, booking_date } = req.body;
-    
-    // Generate a simple unique ID for the booking
-    
+    const {
+        customer_name,
+        customer_email,
+        customer_phone,
+        booking_type,
+        reference_id,
+        booking_date
+    } = req.body;
+
     try {
         const { data, error } = await supabase
             .from('bookings')
-            .insert([{ 
-                customer_name, 
-                customer_email, 
-                customer_phone, 
-                booking_type, 
-                reference_id, 
-                booking_date 
+            .insert([{
+                customer_name,
+                customer_email,
+                customer_phone,
+                booking_type,
+                reference_id,
+                booking_date
             }])
             .select();
 
         if (error) {
-            console.error('Supabase error inserting booking:', error);
+            console.error(error);
             return res.status(500).json({ error: 'Failed to create booking' });
         }
 
         res.status(201).json(data[0]);
     } catch (err) {
-        console.error('Server error creating booking:', err);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
 
-// POST /event-registrations: Inserts new event registration information into the 'event_registrations' table.
+// API: Event registrations
 app.post('/events', async (req, res) => {
     const newRegistration = req.body;
+
     try {
         const { data, error } = await supabase
             .from('event_registrations')
@@ -131,18 +123,17 @@ app.post('/events', async (req, res) => {
             .select();
 
         if (error) {
-            console.error('Supabase error inserting event registration:', error);
+            console.error(error);
             return res.status(500).json({ error: 'Failed to create event registration' });
         }
 
-        res.status(201).json(data[0]); // Respond with the first inserted row
+        res.status(201).json(data[0]);
     } catch (err) {
-        console.error('Server error creating event registration:', err);
         res.status(500).json({ error: 'Internal server error' });
     }
 });
 
-// 6. Start the server
-app.listen(port, () => {
-    console.log(`Backend server listening at http://localhost:${port}`);
+// Start server
+app.listen(port, '0.0.0.0', () => {
+    console.log(`Server running at http://0.0.0.0:${port}`);
 });
